@@ -470,7 +470,7 @@ func (m metrics) InitWithNamespaceLabels() {
 	var err error
 
 	retryable := func(ctx context.Context) error {
-		ns, err = kubernetes.ListNamespaces(context.Background(), m.reader)
+		ns, err = kubernetes.ListNamespaces(ctx, m.reader)
 		if err != nil {
 			return retry.RetryableError(fmt.Errorf("listing namespaces: %w", err))
 		}
